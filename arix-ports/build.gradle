@@ -1,0 +1,30 @@
+// Mojang-mapped (official) build for Minecraft 1.21.11, same setup style as the Polyfrost repos.
+// If your Gradle / Loom versions differ, copy the plugin id and version from your working project.
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.19-SNAPSHOT'
+}
+
+version = project.mod_version
+group = 'dev.arix'
+base { archivesName = 'arix-ports' }
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}

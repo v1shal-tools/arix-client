@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "arix_client",
+  "version": "1.0.0",
+  "name": "Arix Client",
+  "description": "Open source Minecraft client: modular HUD, utility modules and an anime-themed click GUI.",
+  "authors": ["Arix"],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.arix.client.ArixClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

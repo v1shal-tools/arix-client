@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "arix_ports",
+  "version": "${version}",
+  "name": "Arix Ports",
+  "description": "Mixin-based features for Arix Client adapted from Polyfrost's PolyFullBright, PolyCrosshair and PolyNametag. Controlled from the Arix Client GUI.",
+  "authors": ["Arix", "Polyfrost"],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.arix.ports.ArixPorts"] },
+  "mixins": ["mixins.arix_ports.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}

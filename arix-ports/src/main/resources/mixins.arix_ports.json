@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "package": "dev.arix.ports.mixin",
+  "client": [
+    "LightTextureMixin",
+    "CrosshairMixin",
+    "SelfNametagMixin",
+    "NametagScaleMixin",
+    "NametagColorMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

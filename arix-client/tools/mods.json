@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Fabric API",
+    "slug": "fabric-api"
+  },
+  {
+    "name": "Sodium",
+    "slug": "sodium"
+  },
+  {
+    "name": "Lithium",
+    "slug": "lithium"
+  },
+  {
+    "name": "FerriteCore",
+    "slug": "ferrite-core"
+  },
+  {
+    "name": "ImmediatelyFast",
+    "slug": "immediatelyfast"
+  },
+  {
+    "name": "Entity Culling",
+    "slug": "entityculling"
+  },
+  {
+    "name": "ModernFix",
+    "slug": "modernfix"
+  },
+  {
+    "name": "Controlify",
+    "slug": "controlify"
+  },
+  {
+    "name": "Simple Voice Chat",
+    "slug": "simple-voice-chat"
+  },
+  {
+    "name": "3D Skin Layers",
+    "slug": "3dskinlayers"
+  },
+  {
+    "name": "Wavey Capes",
+    "slug": "wavey-capes"
+  },
+  {
+    "name": "Mod Menu",
+    "slug": "modmenu"
+  },
+  {
+    "name": "OneConfig",
+    "slug": "oneconfig"
+  },
+  {
+    "name": "Fabric Language Kotlin",
+    "slug": "fabric-language-kotlin"
+  },
+  {
+    "name": "PolyHitbox",
+    "slug": "polyhitbox"
+  },
+  {
+    "name": "PolyBlur",
+    "slug": "polyblur"
+  },
+  {
+    "name": "Snapper",
+    "slug": "snapper"
+  }
+]

@@ -1,0 +1,61 @@
+name: Build Arix Minecraft 1.21.11 JARs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [arix-client, arix-ports]
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Resolve current 1.21.11 dependency versions
+        if: matrix.project == 'arix-client'
+        working-directory: arix-client
+        shell: bash
+        run: |
+          set -euo pipefail
+          YARN="$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/1.21.11 | jq -r '.[0].version')"
+          FAPI="$(curl -fsSL -G 'https://api.modrinth.com/v2/project/fabric-api/version' \
+            --data-urlencode 'game_versions=["1.21.11"]' \
+            --data-urlencode 'loaders=["fabric"]' \
+            | jq -r '[.[] | select(.version_type == "release")][0].version_number')"
+          test -n "$YARN" && test "$YARN" != null
+          test -n "$FAPI" && test "$FAPI" != null
+          sed -i '/^yarn_mappings=/d; /^fabric_api_version=/d' gradle.properties
+          printf '\nyarn_mappings=%s\nfabric_api_version=%s\n' "$YARN" "$FAPI" >> gradle.properties
+          echo "Using Yarn $YARN and Fabric API $FAPI"
+
+      - name: Build JAR
+        working-directory: ${{ matrix.project }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew clean build --no-daemon --stacktrace
+          test -n "$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -print -quit)"
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-minecraft-1.21.11
+          path: ${{ matrix.project }}/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
